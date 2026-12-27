@@ -5935,6 +5935,77 @@ Development is not a linear path. The process of acquiring new knowledge, better
                 <hr>
 
 
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+      <div id="article-50" class="page">
+        <div class="article-hero-header">
+            <div class="article-hero-inner">
+                <a class="article-back-link" onclick="showPage('articles')">← Back to Articles</a>
+                <span class="article-hero-category">engineering</span>
+                <h1 class="article-hero-title">Human Activity Recognition in Assistive Smart Homes </h1>
+                <div class="article-hero-meta">
+                    <span>Nicole Fieller</span><span class="article-meta-dot">·</span><span>December 2026</span><span class="article-meta-dot">·</span><span>12 min read</span>
+                </div>
+            </div>
+        </div>
+        <div class="article-body-container">
+            <div class="article-body">
+                <h2>Home sweet smart home </h2>
+                <p style="text-align: justify;">We as the new generation have grown up with technology throughout our entire lives, so we're used to having it integrated everywhere we go. In our classrooms, workplaces, and on our bodies. So, the idea of our homes being somewhat of a device itself doesn't sound so far-fetched. The rise of smart homes and their devices have made us believe in the image of a home that is fully autonomous and able to understand its interior, like some sentient serving environment, capable of performing day-to-day tasks at the flick of our wrist. </p>
+                <p style="text-align: justify;">Unfortunately, that isn't the case – yet. Speaking as the average consumer, of course.  </p>
+                <p style="text-align: justify;">The truth is, to achieve a smart home system where every sensor and appliance works in harmony, every thermostat and alarm needs to work together. But the average "Smart home" right now is closer to a "patchwork" of trendy devices that raise privacy and interoperability concerns, leaving the homeowner with a "clunky ecosystem" that the builders don't want to install (Shah, 2025). </p>
+                <p style="text-align: justify;">So, what are research systems doing to improve the state of smart homes? They're turning towards Human Activity Recognition (HAR). </p>
+                <h2>Smile for the... Motion sensors? </h2>
+                <p style="text-align: justify;">HAR tracks the homeowner's activity through a range of sensors; what once was limited to the use of security cameras, data is now collected through ambient sensors which measure physical conditions in the home (Elsevier, n.d.), due to privacy concerns, such as contact detectors, RFID, audio and motion sensors, radar, etc. These sensors create data represented as a time series of state changes and parameter values (Bouchabou et al., 2021). HAR algorithms can then recognize these changes in state of sensors when the user performs an action, and a cultivation of these actions with an average time period of inactivity in between forms an activity.  This is known as temporal data (Bouchabou et al., 2021), and it's how smart homes learn about the habits and sequences of the user.  </p>
+                <p style="text-align: justify;">So, if the user deviates from this pattern in an unsafe way, like if they forget to lock their door or are sensed to be on the floor after going down the stairs, the smart home can classify the anomaly and be trained to trigger an alert because of the deviated activity. </p>
+                <p style="text-align: justify;">But as much as some may feel that they've gained a new robotic assistant, that's far from the truth. With sensors alone, the kettle may be registered as on, and the smart fridge may recognize the milk is gone, but how does the smart home learn that someone is 'making tea'? A smart home should build an understanding of the user's behavior, and that understanding should be based on more than just Data-Driven Approaches (DDA), where learning is based on labeled data. </p>
+                <p style="text-align: justify;">But, of course, humans are brilliantly flawed. We do not make the same movements; we do not complete tasks at the same time, in the same location, so it feels impossible to reduce our behaviors to a series of pre-defined, pre-trained actions. We are frustratingly unpredictable. Think about the amount of test data and time required to train a HAR system to understand a simple task such as making tea, all the data points, and scripted errors. How do we create a system that understands, rather than just observes? I certainly think about it. And for the past 20-ish years, CASAS at Washington State University has been trying to answer that question using Markov models. </p>
+                <h2>If at first, you don't succeed... </h2>
+                <p style="text-align: justify;">For one of Washington State University's CASAS smart-apartment experiments, researchers recorded data from twenty participants while they completed five "Activities of Daily Living", such as washing their hands, cooking oatmeal, eating, and cleaning (Cook et al., 2025). This generated thousands of individual sensor events.  </p>
+                <p style="text-align: justify;">Throughout this process, they were instructed to make mistakes. Examples included, but were not limited to: </p>
+                <ul>
+                    <li>Leaving the tap on after washing hands </li>
+                    <li>Leaving the stove on </li>
+                    <li>Forgetting to take their pills while eating </li>
+                    <li>Calling the wrong number from the phone book  </li>
+                </ul>
+                <p style="text-align: justify;">As I explained in the previous section, the electronics by themselves aren't capable of using context alongside the data they collect to make sense of a scenario, so the researchers introduced a machine learning algorithm that used Markov models for all the activities. Based on the report from the dataset, the algorithm correctly labeled activities and assessed the completeness and consistency of each test.  </p>
+                <p style="text-align: justify;">A Markov model is a stochastic model that is used to represent a change in states probabilistically, in this case the small changes in each person's day-to-day activity. Sequences could be learned and matched with the patterns associated with those activities. However, it limits the range of historical data that the estimates depend on. While the experiment recognizes predefined prototypes, human behavior often involves long-term dependencies on top of overlapping activities. </p>
+                <p style="text-align: justify;">After reading an unhealthy number of papers on HAR and data variability, I've realized that, just like CASAS's experiment, their limiting factor was their reliance on DDA. To fix this, I believe that DDA should be used alongside Knowledge-Driven Approaches (KDA) (Bouchabou et al., 2021), a method of training ML models that start with explicit knowledge of an application domain, which in this case would be the activities of the homeowner, and then reasons with sensor events in context. Now we've got a model that uses explicit domain knowledge to provide context, while still adapting to the user's unique behavior because of data-driven learning. </p>
+                <p style="text-align: justify;">Data-driven models have an excessive reliance on labeling data exclusively from examples with strict boundaries, KDA reduces this stiffness, it strengthens the inference process by introducing explicit domain knowledge. What a smart home needs is an AI that can catch on to what a human is doing with the bare bones of the situation, and KDA picks up on these implicit signals to build heuristics to infer the actions in the scenario. This estimation is great for smart homes as it utilizes the 'blind' sensor points and creates a 'local universe on the basis of singular actions, temporal and spatial data' (Bouchabou et al., 2021). </p>
+                <p style="text-align: justify;">So, this all sounds just perfect, but there's still one major problem KDA don't solve, and it's the temporal drift (Emergent Mind, 2025), data's tendency to change in statistical properties, which potentially causes models trained on previous distributions to degrade. This is due to statistical patterns associated with an activity (see: make sure user takes their pills), changing over time (see: user constantly changes location of pills, or type... etc.), causing a degradation in performance and reliability. Once again, our human quirks stand in the way. </p>
+                <h2>Why can't we just make the AI better? </h2>
+                <p style="text-align: justify;">We can certainly try, and the answer may lie in allowing the HAR system to grow with the homeowner. In the world of data-driven procedures, this is called the HAR systems lifespan (Hiremath and Plötz, 2023). We’ve learned it's almost impossible to design an algorithm that's able to categorize every possible series of tasks into an accurately defined prototype with nothing but data. Turns out AI needs time, too, and the space to grow. The end goal of the smart home must be changing along with its user. </p>
+                <p style="text-align: justify;">Lifelong HAR requires continual learning to allow the activity model to adapt to the user's new actions, or any change in environment without needing to change its application domain and still remember applicable activity representations.  </p>
+                <p style="text-align: justify;">I've found lifelong HAR to be made up of predominantly three main sections: </p>
+                <ol>
+                    <li>Bootstrapping - To kickstart the AI, it goes through the initial semi-supervised stage where it doesn't understand the user's unique behaviors, so it collects a bunch of raw data from the sensors in the house and focuses on the most prominent and frequent activities (Hiremath and Plötz, 2023). The system is continuously updated with these frequent activities and labels them, slowly becoming more specialized </li>
+                    <li>Updating - This is when the HAR system adopts smart architectures like LAPNet-HAR that's data-incremental and task-free, allowing for new experiences that build upon old knowledge (Adaimi and Thomaz, 2022). (Which is awesome! because 'catastrophic forgetting' in AI is a real pain in the bum). lifelong HAR’s biggest strength: continuous prototype adaptation. </li>
+                    <li>Routine Discovery - A parallel stage that unlocks the missing piece: context. Lifelong HAR identifies those temporal structures we were stuck on and decides if a variation is ordinary or meaningful and needs to be learned. The model can potentially make HAR more useful for assistive technology. </li>
+                </ol>
+                <p style="text-align: justify;">The implementation of these three stages greatly improves the system's ability to correctly identify the actions and needs of the user and recognize when a shift in behavior signifies an update that needs to be learned, or a cause for concern. This distinction must be made with minimal resident interference, and robust enough during idiosyncratic daily routines and diverse sensor layouts. </p>
+                <h2>Conclusion</h2>
+                <p style="text-align: justify;">HAR can help smart homes turn temporal sensor data into activity models for the recognition and evaluation of Activities of Daily Living. But human behavior should not be generalized when creating a technology whose performance varies considerably between users, and constant input changes can cause temporal drift, so static Data-Driven Approaches (DDA) are unlikely to account for every variation with accuracy, but when merged with Knowledge-Driven Approaches (KDA) and lifelong learning, HAR systems can learn to preserve existing knowledge and become specialized to the homeowner's life. I found that effective HAR requires task-free, data-incremental learning, where continuous prototype adaptation and routine discovery allow the activity models to evolve with the resident while mitigating catastrophic forgetting. </p>
+
+                <hr>
+                <h3>References</h3>
+                <p class="bibliography">Adaimi, R. and Thomaz, E. (2022) Lifelong Adaptive Machine Learning for Sensor-Based Human Activity Recognition Using Prototypical Networks. Sensors, 22(18), p. 6881. </p>
+                <p class="bibliography">Bouchabou, D., Lohr, C., Kanellos, I. and Nguyen, S.M. (2021) Human Activity Recognition (HAR) in Smart Homes. Available at: https://hal.science/hal-03436948 (Accessed: 8 October 2026).  </p>
+                <p class="bibliography">Cook, D. et al. (2025) CASAS Smart Home dataset: scripted activities, with and without activity errors. Zenodo. Available at: https://doi.org/10.5281/zenodo.15712834 (Accessed: 8 October 2026). </p>
+                <p class="bibliography">Dida (n.d.) What is Machine Learning (ML)? Available at: https://dida.do/what-is-machine-learning-ml (Accessed: 8 October 2026). </p>
+                <p class="bibliography">Elsevier (n.d.) Ambient Sensor. Available at: https://www.sciencedirect.com/topics/computer-science/ambient-sensor (Accessed: 8 October 2026). </p>
+                <p class="bibliography">Emergent Mind (2025) Temporal Concept Drift. Available at: https://www.emergentmind.com/topics/temporal-concept-drift (Accessed: 8 October 2026). </p>
+                <p class="bibliography">Hiremath, S.K. and Plötz, T. (2023) ‘The Lifespan of Human Activity Recognition Systems for Smart Homes’, Sensors, 23(18), p. 7729. Available at: https://doi.org/10.3390/s23187729. </p>
+                <p class="bibliography">Oxford Semantic Technologies (n.d.) What is Knowledge Based AI? Available at: https://www.oxfordsemantic.tech/faqs/what-is-knowledge-based-ai (Accessed: 8 October 2026). </p>
+                <p class="bibliography">Shah, K. (2025) ‘In Britain’s smart homes, a few devices dominate the market’, YouGov, 18 August. Available at: https://yougov.com/en-gb/articles/52781-in-britains-smart-homes-a-few-devices-dominate-the-market (Accessed: 8 October 2026). </p>
+
+
             </div>
         </div>
     </div>
@@ -6214,7 +6285,23 @@ Development is not a linear path. The process of acquiring new knowledge, better
         </div>
 
         <div class="articles-grid" style="width: 80%; margin: 4rem auto;">
-
+            <div class="article-card engineering filterDiv" onclick="showPage('article-50')">
+                <div class="article-image"><span class="card-arrow-badge">↗</span>
+                    <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQb8b0utdA0LschmxVEyegASxZbmEAd2pvNGbeBkjI1iWomBw0P" alt="smart home">
+                </div>
+                <div class="article-content">
+                    <span class="article-category">engineering</span>
+                    <h3 class="article-title">Human Activity Recognition in Assistive Smart Homes</h3>
+                    <p class="article-excerpt">HAR can help smart homes turn temporal sensor data into activity models for the recognition and evaluation of Activities of Daily Living. But human behavior should not be generalized when creating a technology whose performance varies considerably between users, and constant input changes can cause temporal drift, so static Data-Driven Approaches (DDA) are unlikely to account for every variation with accuracy, but when merged with Knowledge-Driven Approaches (KDA) and lifelong learning, HAR systems can learn to preserve existing knowledge and become specialized to the homeowner's life. I found that effective HAR requires task-free, data-incremental learning, where continuous prototype adaptation and routine discovery allow the activity models to evolve with the resident while mitigating catastrophic forgetting.</p>
+                    <div class="article-meta">   
+                        <span>Nicole Fieller </span>
+                        <span>12 min read</span>
+                    </div>
+                    <div class="article-date">
+                        <span>December 26, 2026</span>
+                    </div>
+                </div>
+                </div>
             <div class="article-card mathematics filterDiv" onclick="showPage('article-49')">
                 <div class="article-image"><span class="card-arrow-badge">↗</span>
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUjDbLYy23YcHy1U9Mmo0Z7RscHB0v52vFSTWPd0xgvg&s=10" alt="math classroom">
